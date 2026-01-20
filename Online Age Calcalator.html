@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Online Age Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background:turquoise;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 10px 25px black;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: black;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid lightgray;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: dodgerblue;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: royalblue;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 16px;
+            color: black;
+        }
+
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Age Calculator</h2>
+
+    <input type="date" id="dob">
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+    function calculateAge() {
+        const dobInput = document.getElementById("dob").value;
+        const result = document.getElementById("result");
+
+        if (!dobInput) {
+            result.innerHTML = " Please select your date of birth.";
+            return;
+        }
+
+        const dob = new Date(dobInput);
+        const today = new Date();
+
+        if (dob > today) {
+            result.innerHTML = " Date of birth cannot be in the future.";
+            return;
+        }
+
+        let years = today.getFullYear() - dob.getFullYear();
+        let months = today.getMonth() - dob.getMonth();
+        let days = today.getDate() - dob.getDate();
+
+        if (days < 0) {
+            months--;
+            const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+            days += lastMonth.getDate();
+        }
+
+        if (months < 0) {
+            years--;
+            months += 12;
+        }
+
+        result.innerHTML = `
+             Your Age is <br><br>
+            <strong>${years}</strong> Years,
+            <strong>${months}</strong> Months,
+            <strong>${days}</strong> Days
+        `;
+    }
+</script>
+
+</body>
+</html>
